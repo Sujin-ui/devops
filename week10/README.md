@@ -76,7 +76,6 @@
   [Pod]   [Pod]    [Pod]   # 트래픽 자동 분배 (로드밸런싱)
     ```
 
-### git revert 
 - 구조 
 guestbook/
 ├── app.py, Dockerfile, compose.yaml ...
@@ -87,7 +86,7 @@ guestbook/
 ## git revert 
 - 과거 커밋 기록을 삭제 하지 않고 변경사항을 취소 
 ```
-    A -> B -> C (HEAD)
+    A -> B -> C (HEAD)s
 ```
 -  B의 변경사항을 취소하고 싶을떄 
 ```
