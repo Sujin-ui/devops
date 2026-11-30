@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/내아이디/devops.git
+    repoURL: https://github.com/sujin-ui/devops.git
     targetRevision: main
     path: guestbook/k8s # YAML 적용
   destination:
