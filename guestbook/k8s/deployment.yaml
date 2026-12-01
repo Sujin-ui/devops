@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: ghcr.io/sujin-ui/guestbook:a65b13c
+          image: ghcr.io/sujin-ui/guestbook:e16f253
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
