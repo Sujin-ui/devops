@@ -3,7 +3,7 @@ kind: ConfigMap
 metadata:
     name: guestbook-config
 data:
-    APP_TITLE: "방명록 (k8s) new"
+    APP_TITLE: "수진 방명록(202508066)"
     THEME_COLOR: "#16a34a"
     REDIS_HOST: "redis"
     REDIS_PORT: "6379"
