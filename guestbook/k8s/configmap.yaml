@@ -4,6 +4,6 @@ metadata:
     name: guestbook-config
 data:
     APP_TITLE: "수진 방명록(202508066)"
-    THEME_COLOR: "#16a34a"
+    THEME_COLOR: "#fe9f9f"
     REDIS_HOST: "redis"
     REDIS_PORT: "6379"
