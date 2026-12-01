@@ -10,7 +10,6 @@
 3. [실행 방법](#3-실행-방법)
 4. [배포 절차](#4-배포-절차)
 5. [설정 (ConfigMap / Secret)](#5-설정-configmap--secret)
-6. [트러블슈팅 기록](#6-트러블슈팅-기록)
 
 ---
 
@@ -107,28 +106,3 @@ minikube service guestbook
 | **ConfigMap** | `guestbook-config` | `APP_TITLE`, `THEME_COLOR`, `REDIS_HOST`, `REDIS_PORT` 등 | 이미지 재빌드 없이 화면 타이틀 및 테마 변경 가능 |
 | **Secret** | `guestbook-secret` | `REDIS_PASSWORD` 등 외부에 노출되면 안 되는 정보 | Base64 인코딩 적용, `.env` 파일은 `.gitignore`로 Git 추적 제외 |
 
----
-
-## 6. 트러블슈팅 기록
-
-실습 및 배포 과정에서 발생한 주요 문제와 해결 과정입니다.
-
-### 🔧 사례 1: Docker Compose 실행 시 환경 변수 누락 오류
-
-| 항목 | 내용 |
-|------|------|
-| **증상** | `docker compose up -d` 실행 시 `required variable REDIS_PASSWORD is missing a value` 에러 발생 |
-| **확인** | `compose.yaml`에서 참조하는 `.env` 파일이 작업 디렉터리에 존재하지 않음 |
-| **원인** | 보안상 `.env` 파일이 Git 저장소에 포함되지 않아 초기 세팅 시 누락됨 |
-| **조치** | `.env.example`을 복사해 `.env` 파일을 생성하고 `REDIS_PASSWORD` 값을 설정 |
-| **결과** | `web`, `nginx`, `redis` 컨테이너 모두 정상 구동 및 `(healthy)` 상태 확인 ✅ |
-
-### 🔧 사례 2: 화면 상단 불필요 문구 출력 및 제목 중복(new new) 문제
-
-| 항목 | 내용 |
-|------|------|
-| **증상** | 웹 페이지 상단에 `docker build...` 문구가 노출되고 제목이 `방명록 (k8s) new new`로 중복 출력됨 |
-| **확인** | `templates/index.html` 내부와 `k8s/configmap.yaml`의 `APP_TITLE` 양쪽 모두에 수정 내역이 겹쳐 있으며, Minikube에 구버전 이미지 캐시가 남아 있음 |
-| **원인** | HTML 구조 수정 후 이미지 재빌드 및 Minikube 캐시 갱신이 누락되었고, 설정값이 하드코딩과 중복됨 |
-| **조치** | `templates/index.html`에서 불필요한 문구와 중복 텍스트를 제거한 뒤 `docker build --no-cache`로 재빌드, `minikube image load` 적용 후 파드 재시작 |
-| **결과** | 상단 문구가 제거되고 ConfigMap 설정값만 깔끔하게 화면에 반영됨 ✅ |
